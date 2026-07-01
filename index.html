@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilolbek IELTS — Luxury Vocabulary Builder</title>
+  <meta name="description" content="Bilolbek IELTS: A premium, AI-powered vocabulary builder for IELTS success. Master academic English with luxury learning experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ==================== LOADING SCREEN ==================== -->
+<div id="loading-screen" class="loading-screen">
+  <div class="loading-content">
+    <div class="loading-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="12" fill="url(#grad1)"/>
+          <text x="20" y="27" text-anchor="middle" font-family="Playfair Display" font-size="14" font-weight="700" fill="white">BI</text>
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3B82F6"/>
+              <stop offset="1" stop-color="#7C3AED"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="loading-brand">Bilolbek IELTS</span>
+    </div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar"></div>
+    </div>
+    <p class="loading-tagline">Mastering Academic Excellence</p>
+  </div>
+</div>
+
+<!-- ==================== AUTH WRAPPER ==================== -->
+<div id="auth-wrapper" class="auth-wrapper hidden">
+
+  <!-- Animated background -->
+  <div class="auth-bg">
+    <div class="auth-orb orb-1"></div>
+    <div class="auth-orb orb-2"></div>
+    <div class="auth-orb orb-3"></div>
+    <div class="auth-particles" id="auth-particles"></div>
+  </div>
+
+  <!-- ===== WELCOME / LANDING ===== -->
+  <div id="page-welcome" class="auth-page active">
+    <div class="welcome-card glass">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12" fill="url(#grad2)"/>
+            <text x="20" y="27" text-anchor="middle" font-family="Playfair Display" font-size="14" font-weight="700" fill="white">BI</text>
+            <defs><linearGradient id="grad2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">Bilolbek IELTS</h1>
+          <p class="brand-tagline">Master IELTS Vocabulary</p>
+        </div>
+      </div>
+
+      <div class="welcome-hero">
+        <h2 class="welcome-title">Master IELTS <br><span class="gradient-text">Vocabulary</span> with<br>Elegance</h2>
+        <p class="welcome-subtitle">Join thousands of IELTS aspirants learning premium academic vocabulary through immersive, AI-driven experiences.</p>
+      </div>
+
+      <div class="welcome-stats">
+        <div class="w-stat"><span class="w-stat-num">10</span><span class="w-stat-label">Categories</span></div>
+        <div class="w-stat-divider"></div>
+        <div class="w-stat"><span class="w-stat-num">1000+</span><span class="w-stat-label">Words</span></div>
+        <div class="w-stat-divider"></div>
+        <div class="w-stat"><span class="w-stat-num">4</span><span class="w-stat-label">Quiz Modes</span></div>
+      </div>
+
+      <div class="welcome-actions">
+        <button class="btn-primary btn-lg" onclick="showAuthPage('register')">Get Started Free</button>
+        <button class="btn-ghost btn-lg" onclick="showAuthPage('login')">Sign In</button>
+      </div>
+
+      <p class="welcome-demo" onclick="demoLogin()">Try demo →</p>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div id="page-login" class="auth-page">
+    <div class="auth-card glass">
+      <div class="auth-card-header">
+        <div class="brand-logo-sm" onclick="showAuthPage('welcome')">
+          <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="url(#grad3)"/><text x="20" y="27" text-anchor="middle" font-family="Playfair Display" font-size="14" font-weight="700" fill="white">BI</text><defs><linearGradient id="grad3" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs></svg>
+        </div>
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Continue your vocabulary journey</p>
+      </div>
+
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Username or Email</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input type="text" id="login-identifier" class="form-input" placeholder="Enter username or email" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input type="password" id="login-password" class="form-input" placeholder="Enter password" required autocomplete="current-password">
+            <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember-me" class="checkbox-input">
+            <span class="checkbox-custom"></span>
+            Remember me
+          </label>
+          <button type="button" class="link-btn" onclick="showAuthPage('forgot')">Forgot password?</button>
+        </div>
+
+        <div id="login-error" class="form-error hidden"></div>
+
+        <button type="submit" class="btn-primary btn-full btn-submit" id="login-btn">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">Don't have an account? <button class="link-btn" onclick="showAuthPage('register')">Sign up</button></p>
+    </div>
+  </div>
+
+  <!-- ===== REGISTER PAGE ===== -->
+  <div id="page-register" class="auth-page">
+    <div class="auth-card glass">
+      <div class="auth-card-header">
+        <div class="brand-logo-sm" onclick="showAuthPage('welcome')">
+          <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="url(#grad4)"/><text x="20" y="27" text-anchor="middle" font-family="Playfair Display" font-size="14" font-weight="700" fill="white">BI</text><defs><linearGradient id="grad4" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs></svg>
+        </div>
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Start your premium learning journey</p>
+      </div>
+
+      <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <div class="input-wrap">
+            <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <input type="text" id="reg-username" class="form-input" placeholder="Choose a username" required minlength="3" autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <div class="input-wrap">
+            <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <input type="email" id="reg-email" class="form-input" placeholder="Enter your email" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input type="password" id="reg-password" class="form-input" placeholder="Create password" required minlength="6" autocomplete="new-password" oninput="updatePasswordStrength(this.value)">
+            <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="password-strength">
+            <div class="strength-bar">
+              <div class="strength-fill" id="strength-fill"></div>
+            </div>
+            <span class="strength-label" id="strength-label">Enter password</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input type="password" id="reg-confirm" class="form-input" placeholder="Confirm password" required autocomplete="new-password">
+          </div>
+        </div>
+
+        <div id="register-error" class="form-error hidden"></div>
+
+        <button type="submit" class="btn-primary btn-full btn-submit">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <button class="link-btn" onclick="showAuthPage('login')">Sign in</button></p>
+    </div>
+  </div>
+
+  <!-- ===== FORGOT PASSWORD ===== -->
+  <div id="page-forgot" class="auth-page">
+    <div class="auth-card glass">
+      <div class="auth-card-header">
+        <div class="brand-logo-sm" onclick="showAuthPage('welcome')">
+          <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="url(#grad5)"/><text x="20" y="27" text-anchor="middle" font-family="Playfair Display" font-size="14" font-weight="700" fill="white">BI</text><defs><linearGradient id="grad5" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs></svg>
+        </div>
+        <h2 class="auth-title">Reset Password</h2>
+        <p class="auth-subtitle">Enter your email to reset your password</p>
+      </div>
+
+      <form id="forgot-form" class="auth-form" onsubmit="handleForgot(event)">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <input type="email" id="forgot-email" class="form-input" placeholder="Enter registered email" required>
+          </div>
+        </div>
+
+        <div id="forgot-msg" class="form-success hidden"></div>
+        <div id="forgot-error" class="form-error hidden"></div>
+
+        <button type="submit" class="btn-primary btn-full btn-submit">
+          <span class="btn-text">Send Reset Link</span>
+        </button>
+      </form>
+
+      <p class="auth-switch"><button class="link-btn" onclick="showAuthPage('login')">← Back to Login</button></p>
+    </div>
+  </div>
+
+</div><!-- end auth-wrapper -->
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="app-wrapper" class="app-wrapper hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand" onclick="navigate('dashboard')">
+        <div class="brand-logo">
+          <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="url(#grad6)"/><text x="20" y="27" text-anchor="middle" font-family="Playfair Display" font-size="14" font-weight="700" fill="white">BI</text><defs><linearGradient id="grad6" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs></svg>
+        </div>
+        <span class="sidebar-brand-name">Bilolbek IELTS</span>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()" id="sidebar-close-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- User profile mini -->
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebar-avatar">JD</div>
+      <div class="user-info">
+        <p class="user-name" id="sidebar-username">User</p>
+        <p class="user-level" id="sidebar-level">Level 1 · 0 XP</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+        <span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-item" data-section="library" onclick="navigate('library')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span class="nav-label">Library</span>
+      </button>
+      <button class="nav-item" data-section="learn" onclick="navigate('learn')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span class="nav-label">Learn</span>
+      </button>
+      <button class="nav-item" data-section="quiz" onclick="navigate('quiz')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <span class="nav-label">Quiz</span>
+      </button>
+      <button class="nav-item" data-section="addwords" onclick="navigate('addwords')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+        <span class="nav-label">Add Words</span>
+      </button>
+      <button class="nav-item" data-section="search" onclick="navigate('search')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <span class="nav-label">Search</span>
+      </button>
+      <button class="nav-item" data-section="stats" onclick="navigate('stats')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <span class="nav-label">Statistics</span>
+      </button>
+      <button class="nav-item" data-section="achievements" onclick="navigate('achievements')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+        <span class="nav-label">Achievements</span>
+      </button>
+      <button class="nav-item" data-section="settings" onclick="navigate('settings')">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="streak-badge">
+        <span class="streak-fire">🔥</span>
+        <span class="streak-count" id="sidebar-streak">0</span>
+        <span class="streak-text">day streak</span>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" onclick="toggleSidebar()" id="hamburger-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h2 class="topbar-title" id="topbar-title">Dashboard</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="xp-badge">
+          <span class="xp-icon">⚡</span>
+          <span id="topbar-xp">0 XP</span>
+        </div>
+        <div class="topbar-avatar" id="topbar-avatar" onclick="navigate('settings')">JD</div>
+      </div>
+    </header>
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <section class="content-section active" id="section-dashboard">
+      <div class="section-inner">
+        <div class="hero-banner glass-card">
+          <div class="hero-content">
+            <h2 class="hero-greeting" id="hero-greeting">Good Morning! 👋</h2>
+            <p class="hero-name" id="hero-name">Welcome back, User</p>
+            <p class="hero-sub">Keep up the momentum — you're doing great!</p>
+            <button class="btn-primary" onclick="navigate('learn')">Continue Learning →</button>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-ring">
+              <svg viewBox="0 0 120 120" class="progress-ring">
+                <circle cx="60" cy="60" r="50" class="ring-bg"/>
+                <circle cx="60" cy="60" r="50" class="ring-fill" id="dash-progress-ring"/>
+              </svg>
+              <div class="ring-label">
+                <span id="dash-progress-pct">0%</span>
+                <small>Complete</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-icon stat-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div class="stat-info"><span class="stat-value" id="stat-learned">0</span><span class="stat-label">Words Learned</span></div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon stat-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="stat-info"><span class="stat-value" id="stat-streak">0</span><span class="stat-label">Day Streak</span></div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon stat-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div class="stat-info"><span class="stat-value" id="stat-xp">0</span><span class="stat-label">Total XP</span></div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon stat-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="stat-info"><span class="stat-value" id="stat-level">1</span><span class="stat-label">Current Level</span></div>
+          </div>
+        </div>
+
+        <div class="dash-bottom">
+          <div class="daily-goal glass-card">
+            <div class="card-header-row">
+              <h3 class="card-title">Daily Goal</h3>
+              <span class="goal-badge" id="daily-goal-badge">0/10</span>
+            </div>
+            <div class="goal-bar-wrap">
+              <div class="goal-bar"><div class="goal-fill" id="daily-goal-bar"></div></div>
+            </div>
+            <p class="goal-sub" id="daily-goal-sub">Learn 10 words today to complete your goal</p>
+          </div>
+
+          <div class="recent-activity glass-card">
+            <h3 class="card-title">Recent Activity</h3>
+            <div class="activity-list" id="activity-list">
+              <p class="empty-state">No activity yet. Start learning!</p>
+            </div>
+          </div>
+
+          <div class="categories-quick glass-card">
+            <h3 class="card-title">Categories</h3>
+            <div class="cat-quick-grid" id="dash-categories">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIBRARY ==================== -->
+    <section class="content-section" id="section-library">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Vocabulary Library</h2>
+          <p class="section-sub">Browse all 10 IELTS categories</p>
+        </div>
+
+        <div id="library-home">
+          <div class="categories-grid" id="categories-grid"></div>
+        </div>
+
+        <div id="library-words" class="hidden">
+          <div class="words-header">
+            <button class="btn-back" onclick="showLibraryHome()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+            <div>
+              <h3 class="words-category-title" id="words-cat-title">Category</h3>
+              <p class="words-count" id="words-cat-count">0 words</p>
+            </div>
+            <div class="words-actions">
+              <input type="text" class="search-input-sm" id="word-filter-input" placeholder="Filter words..." oninput="filterWords(this.value)">
+              <select class="select-sm" id="word-difficulty-filter" onchange="filterWords()">
+                <option value="">All levels</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+          <div class="words-grid" id="words-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEARN MODE ==================== -->
+    <section class="content-section" id="section-learn">
+      <div class="section-inner">
+        <div id="learn-setup">
+          <div class="section-header">
+            <h2 class="section-title">Learn Mode</h2>
+            <p class="section-sub">Study with interactive flashcards</p>
+          </div>
+          <div class="learn-options">
+            <div class="learn-option-card glass-card" onclick="startLearn('all')">
+              <div class="lo-icon gradient-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg></div>
+              <h3>All Words</h3>
+              <p>Study the complete vocabulary collection</p>
+              <span class="lo-count" id="lo-all-count">0 words</span>
+            </div>
+            <div class="learn-option-card glass-card" onclick="startLearn('difficult')">
+              <div class="lo-icon lo-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <h3>Difficult Words</h3>
+              <p>Focus on words you've marked as difficult</p>
+              <span class="lo-count" id="lo-diff-count">0 words</span>
+            </div>
+            <div class="learn-option-card glass-card" onclick="startLearn('favorites')">
+              <div class="lo-icon lo-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <h3>Favorites</h3>
+              <p>Review your saved favorite words</p>
+              <span class="lo-count" id="lo-fav-count">0 words</span>
+            </div>
+            <div class="learn-option-card glass-card" onclick="showCategoryPicker()">
+              <div class="lo-icon lo-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <h3>By Category</h3>
+              <p>Choose a specific topic to study</p>
+              <span class="lo-count">10 categories</span>
+            </div>
+          </div>
+          <div id="category-picker" class="hidden">
+            <h3 class="picker-title">Select a Category</h3>
+            <div class="picker-grid" id="picker-grid"></div>
+          </div>
+        </div>
+
+        <div id="learn-flashcard" class="hidden">
+          <div class="flashcard-header">
+            <button class="btn-back" onclick="exitLearn()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Exit
+            </button>
+            <div class="fc-progress-info">
+              <span id="fc-counter">1 / 10</span>
+              <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-progress-fill"></div></div>
+            </div>
+            <div class="fc-score-display">
+              <span class="fc-score-item">✅ <span id="fc-known">0</span></span>
+              <span class="fc-score-item">🔁 <span id="fc-review">0</span></span>
+            </div>
+          </div>
+
+          <div class="flashcard-wrap">
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+              <div class="fc-front">
+                <div class="fc-category-tag" id="fc-category"></div>
+                <div class="fc-difficulty" id="fc-difficulty"></div>
+                <h2 class="fc-word" id="fc-word">Word</h2>
+                <p class="fc-hint">Click to reveal definition</p>
+              </div>
+              <div class="fc-back">
+                <div class="fc-category-tag" id="fc-category-back"></div>
+                <h2 class="fc-word-back" id="fc-word-back">Word</h2>
+                <p class="fc-definition" id="fc-definition">Definition goes here</p>
+                <div class="fc-uzbek">
+                  <span class="fc-uzbek-label">🇺🇿 Uzbek:</span>
+                  <span class="fc-uzbek-meaning" id="fc-uzbek">meaning</span>
+                </div>
+                <div class="fc-example">
+                  <span class="fc-example-label">Example:</span>
+                  <p id="fc-example" class="fc-example-text">Example sentence</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <button class="fc-btn fc-btn-prev" onclick="prevCard()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Prev
+            </button>
+            <div class="fc-action-btns">
+              <button class="fc-action-btn fc-difficult" onclick="markDifficult()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                Hard
+              </button>
+              <button class="fc-action-btn fc-learned" onclick="markLearned()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Got it!
+              </button>
+            </div>
+            <button class="fc-btn fc-btn-next" onclick="nextCard()">
+              Next
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div id="learn-complete" class="hidden">
+            <div class="complete-card glass-card">
+              <div class="complete-icon">🎉</div>
+              <h2>Session Complete!</h2>
+              <div class="complete-stats">
+                <div class="cs-item"><span id="cs-learned">0</span><small>Learned</small></div>
+                <div class="cs-item"><span id="cs-review">0</span><small>To Review</small></div>
+                <div class="cs-item"><span id="cs-xp">+0</span><small>XP Earned</small></div>
+              </div>
+              <div class="complete-actions">
+                <button class="btn-primary" onclick="exitLearn()">Back to Learn</button>
+                <button class="btn-ghost" onclick="navigate('quiz')">Take Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ ==================== -->
+    <section class="content-section" id="section-quiz">
+      <div class="section-inner">
+        <div id="quiz-setup">
+          <div class="section-header">
+            <h2 class="section-title">Quiz Mode</h2>
+            <p class="section-sub">Test your knowledge and earn XP</p>
+          </div>
+          <div class="quiz-type-grid">
+            <div class="quiz-type-card glass-card" onclick="startQuiz('mcq')">
+              <div class="qt-icon qt-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <h3>Multiple Choice</h3>
+              <p>Choose the correct definition from 4 options</p>
+              <div class="qt-meta"><span>+5 XP per answer</span><span class="qt-diff">⭐ Easy</span></div>
+            </div>
+            <div class="quiz-type-card glass-card" onclick="startQuiz('fillblank')">
+              <div class="qt-icon qt-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg></div>
+              <h3>Fill in the Blank</h3>
+              <p>Complete the sentence with the missing word</p>
+              <div class="qt-meta"><span>+10 XP per answer</span><span class="qt-diff qt-diff-med">⭐⭐ Medium</span></div>
+            </div>
+            <div class="quiz-type-card glass-card" onclick="startQuiz('match')">
+              <div class="qt-icon qt-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg></div>
+              <h3>Word Match</h3>
+              <p>Match words with their correct definitions</p>
+              <div class="qt-meta"><span>+8 XP per match</span><span class="qt-diff qt-diff-hard">⭐⭐⭐ Hard</span></div>
+            </div>
+            <div class="quiz-type-card glass-card" onclick="startQuiz('uzbek')">
+              <div class="qt-icon qt-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+              <h3>Uzbek → English</h3>
+              <p>Guess the English word from Uzbek meaning</p>
+              <div class="qt-meta"><span>+12 XP per answer</span><span class="qt-diff qt-diff-hard">⭐⭐⭐ Hard</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-active" class="hidden">
+          <div class="quiz-header">
+            <button class="btn-back" onclick="exitQuiz()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Exit
+            </button>
+            <div class="quiz-progress-info">
+              <span id="quiz-counter">Question 1/10</span>
+              <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+            </div>
+            <div class="quiz-score-display">
+              <span>⚡ <span id="quiz-xp-display">0</span> XP</span>
+              <span>✅ <span id="quiz-correct-display">0</span></span>
+            </div>
+          </div>
+
+          <div id="quiz-mcq-panel">
+            <div class="quiz-question-card glass-card">
+              <p class="quiz-question-label" id="quiz-question-label">What does this word mean?</p>
+              <h2 class="quiz-word" id="quiz-word">Word</h2>
+              <p class="quiz-example-small" id="quiz-example-small"></p>
+            </div>
+            <div class="quiz-options" id="quiz-options"></div>
+          </div>
+
+          <div id="quiz-fill-panel" class="hidden">
+            <div class="quiz-question-card glass-card">
+              <p class="quiz-question-label">Fill in the blank:</p>
+              <p class="fill-sentence" id="fill-sentence">The ___ was important.</p>
+              <div class="quiz-hint" id="fill-hint"></div>
+            </div>
+            <div class="fill-input-wrap">
+              <input type="text" class="fill-input" id="fill-answer" placeholder="Type the word..." onkeydown="if(event.key==='Enter') checkFill()">
+              <button class="btn-primary" onclick="checkFill()">Check</button>
+            </div>
+            <div id="fill-result" class="fill-result hidden"></div>
+          </div>
+
+          <div id="quiz-match-panel" class="hidden">
+            <div class="match-container">
+              <div class="match-col">
+                <h4 class="match-col-title">Words</h4>
+                <div class="match-words" id="match-words"></div>
+              </div>
+              <div class="match-lines" id="match-lines">
+                <svg id="match-svg" class="match-svg"></svg>
+              </div>
+              <div class="match-col">
+                <h4 class="match-col-title">Definitions</h4>
+                <div class="match-defs" id="match-defs"></div>
+              </div>
+            </div>
+            <button class="btn-primary match-check-btn" onclick="checkMatch()">Check Matches</button>
+          </div>
+
+          <div id="quiz-uzbek-panel" class="hidden">
+            <div class="quiz-question-card glass-card">
+              <p class="quiz-question-label">What is the English word for:</p>
+              <h2 class="quiz-word" id="quiz-uzbek-word">Ma'no</h2>
+            </div>
+            <div class="quiz-options" id="quiz-uzbek-options"></div>
+          </div>
+
+          <div class="quiz-feedback hidden" id="quiz-feedback">
+            <div class="feedback-content" id="feedback-content"></div>
+            <button class="btn-primary" onclick="nextQuestion()">Next →</button>
+          </div>
+        </div>
+
+        <div id="quiz-results" class="hidden">
+          <div class="results-card glass-card">
+            <div id="results-confetti"></div>
+            <div class="results-header">
+              <div class="results-trophy" id="results-trophy">🏆</div>
+              <h2 class="results-title" id="results-title">Quiz Complete!</h2>
+              <p class="results-subtitle" id="results-subtitle">Great job!</p>
+            </div>
+            <div class="results-stats">
+              <div class="rs-item"><span id="rs-score">0/0</span><small>Score</small></div>
+              <div class="rs-item"><span id="rs-accuracy">0%</span><small>Accuracy</small></div>
+              <div class="rs-item"><span id="rs-xp">+0</span><small>XP Earned</small></div>
+            </div>
+            <div class="results-actions">
+              <button class="btn-primary" onclick="exitQuiz()">New Quiz</button>
+              <button class="btn-ghost" onclick="navigate('learn')">Study More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADD WORDS ==================== -->
+    <section class="content-section" id="section-addwords">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Manage Words</h2>
+          <div class="add-words-actions">
+            <button class="btn-ghost" onclick="exportWords()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export JSON
+            </button>
+            <label class="btn-ghost" style="cursor:pointer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Import JSON
+              <input type="file" accept=".json" class="hidden" onchange="importWords(event)">
+            </label>
+            <button class="btn-primary" onclick="openWordModal()">+ Add Word</button>
+          </div>
+        </div>
+
+        <div class="custom-words-list" id="custom-words-list">
+          <p class="empty-state">No custom words yet. Add your first word!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEARCH ==================== -->
+    <section class="content-section" id="section-search">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Search & Filter</h2>
+        </div>
+        <div class="search-controls glass-card">
+          <div class="search-main">
+            <div class="search-input-wrap">
+              <svg class="search-icon-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="main-search" class="main-search-input" placeholder="Search any word, definition, or Uzbek meaning..." oninput="performSearch()">
+            </div>
+          </div>
+          <div class="search-filters">
+            <select class="select-filter" id="filter-category" onchange="performSearch()">
+              <option value="">All Categories</option>
+              <option value="environment">Environment</option>
+              <option value="education">Education</option>
+              <option value="technology">Technology</option>
+              <option value="health">Health</option>
+              <option value="science">Science</option>
+              <option value="business">Business</option>
+              <option value="travel">Travel</option>
+              <option value="society">Society</option>
+              <option value="culture">Culture</option>
+              <option value="nature">Nature</option>
+            </select>
+            <select class="select-filter" id="filter-difficulty" onchange="performSearch()">
+              <option value="">All Levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+            <select class="select-filter" id="filter-status" onchange="performSearch()">
+              <option value="">All Status</option>
+              <option value="learned">Learned</option>
+              <option value="difficult">Difficult</option>
+              <option value="favorite">Favorites</option>
+              <option value="new">New</option>
+            </select>
+            <select class="select-filter" id="filter-sort" onchange="performSearch()">
+              <option value="az">A → Z</option>
+              <option value="za">Z → A</option>
+              <option value="difficulty">By Difficulty</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-results-info" id="search-results-info"></div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STATS ==================== -->
+    <section class="content-section" id="section-stats">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Statistics</h2>
+          <p class="section-sub">Track your learning progress</p>
+        </div>
+        <div class="stats-overview">
+          <div class="stats-big-card glass-card">
+            <h3 class="card-title">Overall Progress</h3>
+            <div class="category-progress-list" id="cat-progress-list"></div>
+          </div>
+          <div class="stats-big-card glass-card">
+            <h3 class="card-title">Weekly Activity</h3>
+            <div class="weekly-chart" id="weekly-chart"></div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stats-detail-card glass-card">
+            <h3 class="card-title">Learning Heatmap</h3>
+            <div class="heatmap" id="heatmap"></div>
+          </div>
+          <div class="stats-detail-card glass-card">
+            <h3 class="card-title">Study Summary</h3>
+            <div class="summary-list" id="summary-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS ==================== -->
+    <section class="content-section" id="section-achievements">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Achievements</h2>
+          <p class="section-sub">Unlock badges and earn rewards</p>
+        </div>
+        <div class="daily-challenge glass-card">
+          <div class="dc-content">
+            <h3>🎯 Daily Challenge</h3>
+            <p id="daily-challenge-text">Complete 10 words today to earn a bonus badge!</p>
+          </div>
+          <button class="btn-primary" onclick="navigate('quiz')">Start Challenge</button>
+        </div>
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <section class="content-section" id="section-settings">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Settings</h2>
+        </div>
+
+        <div class="settings-profile-card glass-card">
+          <div class="profile-avatar-large" id="profile-avatar">JD</div>
+          <div class="profile-info">
+            <h3 id="profile-username">User</h3>
+            <p id="profile-email">email@example.com</p>
+            <div class="profile-badges">
+              <span class="badge-item" id="profile-level-badge">Level 1</span>
+              <span class="badge-item badge-xp" id="profile-xp-badge">0 XP</span>
+              <span class="badge-item badge-streak" id="profile-streak-badge">🔥 0 day streak</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-sections">
+          <div class="settings-section glass-card">
+            <h3 class="settings-section-title">Appearance</h3>
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Theme</span>
+                <span class="settings-desc">Toggle dark / light mode</span>
+              </div>
+              <div class="theme-toggle">
+                <button class="theme-btn active" id="theme-dark" onclick="setTheme('dark')">🌙 Dark</button>
+                <button class="theme-btn" id="theme-light" onclick="setTheme('light')">☀️ Light</button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Accent Color</span>
+                <span class="settings-desc">Choose your preferred accent</span>
+              </div>
+              <div class="accent-picker">
+                <button class="accent-dot accent-blue active" data-accent="blue" onclick="setAccent('blue')" title="Blue"></button>
+                <button class="accent-dot accent-purple" data-accent="purple" onclick="setAccent('purple')" title="Purple"></button>
+                <button class="accent-dot accent-green" data-accent="green" onclick="setAccent('green')" title="Green"></button>
+                <button class="accent-dot accent-orange" data-accent="orange" onclick="setAccent('orange')" title="Orange"></button>
+                <button class="accent-dot accent-pink" data-accent="pink" onclick="setAccent('pink')" title="Pink"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section glass-card">
+            <h3 class="settings-section-title">Learning</h3>
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Daily Goal</span>
+                <span class="settings-desc">Words to learn per day</span>
+              </div>
+              <select class="select-sm" id="daily-goal-select" onchange="saveDailyGoal(this.value)">
+                <option value="5">5 words</option>
+                <option value="10" selected>10 words</option>
+                <option value="15">15 words</option>
+                <option value="20">20 words</option>
+                <option value="30">30 words</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Sound Effects</span>
+                <span class="settings-desc">Play sounds on correct answers</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="sound-toggle" onchange="saveSoundSetting(this.checked)" checked>
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section glass-card">
+            <h3 class="settings-section-title">Account</h3>
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Reset Progress</span>
+                <span class="settings-desc">Clear all learning progress (words stay)</span>
+              </div>
+              <button class="btn-danger" onclick="resetProgress()">Reset</button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-info">
+                <span class="settings-label">Delete Account</span>
+                <span class="settings-desc">Permanently delete your account and all data</span>
+              </div>
+              <button class="btn-danger" onclick="deleteAccount()">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ==================== WORD MODAL ==================== -->
+<div id="word-modal" class="modal-overlay hidden">
+  <div class="modal glass">
+    <div class="modal-header">
+      <h3 id="modal-title">Add New Word</h3>
+      <button class="modal-close" onclick="closeWordModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="word-form" class="modal-form" onsubmit="saveWord(event)">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Word *</label>
+          <input type="text" id="word-input-word" class="form-input" required placeholder="English word">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <select id="word-input-category" class="form-input" required>
+            <option value="environment">Environment</option>
+            <option value="education">Education</option>
+            <option value="technology">Technology</option>
+            <option value="health">Health</option>
+            <option value="science">Science</option>
+            <option value="business">Business</option>
+            <option value="travel">Travel</option>
+            <option value="society">Society</option>
+            <option value="culture">Culture</option>
+            <option value="nature">Nature</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Definition *</label>
+        <textarea id="word-input-definition" class="form-input form-textarea" required placeholder="English definition"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Uzbek Meaning</label>
+        <input type="text" id="word-input-uzbek" class="form-input" placeholder="Uzbek translation">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Example Sentence</label>
+        <textarea id="word-input-example" class="form-input form-textarea" placeholder="Use the word in a sentence"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Difficulty</label>
+        <select id="word-input-difficulty" class="form-input">
+          <option value="beginner">Beginner</option>
+          <option value="intermediate" selected>Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+      <input type="hidden" id="edit-word-id">
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" onclick="closeWordModal()">Cancel</button>
+        <button type="submit" class="btn-primary">Save Word</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ==================== CONFETTI ==================== -->
+<canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay hidden" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
